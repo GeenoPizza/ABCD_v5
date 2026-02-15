@@ -1,7 +1,7 @@
 import { easeInOut } from "framer-motion";
 import { useState, useEffect, useRef, useMemo } from "react";
 // AGGIUNTA DI 'Target' per il pulsante Focus
-import { Play, Pause, SkipForward, RotateCcw, ChevronDown, ChevronUp, Plus, Minus, Volume2, Info, RefreshCcw, Target, Download } from 'lucide-react'; 
+import { Play, Pause, SkipForward, RotateCcw, ChevronDown, ChevronUp, Plus, Minus, Star, Volume2, Info, RefreshCcw, Target, Download } from 'lucide-react'; 
 import { motion, AnimatePresence } from 'framer-motion';
 
 type PhaseKey = 'A' | 'B' | 'C' | 'D';
@@ -87,6 +87,7 @@ website: 'www.batterista.online',
     goToWebsite: 'Vai al sito Batterista Online',
     copyright: 'Copyright © Batterista Online - Tutti i diritti riservati -',
     version: 'ABCD method versione 1.8',
+starterPackCTA: 'Prova il Corso Gratuito ABCD Starter Pack',
     supportApp: 'Aiutami a mantenere questa Applicazione sempre gratuita:',
 buyMeCoffee: 'offrimi un caffè',
 installApp: 'Installa ABCD come App',
@@ -165,6 +166,7 @@ website: 'www.batterista.online',
     goToWebsite: 'Go to Batterista Online website',
     copyright: 'Copyright © Batterista Online - All rights reserved -',
     version: 'ABCD method version 1.8',
+starterPackCTA: 'Try the Free ABCD Starter Pack Course',
     supportApp: 'Help me keep this App always free:',
 buyMeCoffee: 'buy me a coffee',
 installApp: 'Install ABCD as App',
@@ -2075,11 +2077,13 @@ initial="hidden"        // <--- ASSICURATI CHE CI SIANO QUESTI
 </div>
 
                         </motion.div>
+
                     )}
                     </AnimatePresence>
                 </motion.div>
             </div>
         </motion.div>
+
 
         <motion.footer
   variants={fadeUp}
@@ -2091,18 +2095,31 @@ initial="hidden"        // <--- ASSICURATI CHE CI SIANO QUESTI
     <span>{t.copyright} <a href="https://batterista.online" className="hover:text-neutral-400 transition">{t.website}</a>- <a href="mailto:info@batterista.online" className="hover:text-neutral-400 transition">info@batterista.online</a></span>
     <span className="text-neutral-500">{t.version}</span>
   </div>
-  {showInstallButton && (
+{/* 1. Tasto Starter Pack - Fuori dalla condizione Install, così si vede sempre */}
+<div className="flex items-center justify-center pt-8 mb-4">
+  <a
+    href="https://www.batterista.online/abcdstarterpack"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex items-center gap-2 rounded-full border border-yellow-400/20 bg-yellow-500/10 px-6 py-3 text-sm font-semibold text-yellow-300 transition hover:border-yellow-400/40 hover:bg-yellow-500/20 hover:text-yellow-200"
+  >
+    <Star size={18} className="relative" fill="currentColor" fillOpacity={0.2} /> 
+    {t.starterPackCTA}
+  </a>
+</div>
+
+{/* 2. Tasto Install - Solo se necessario */}
+{showInstallButton && (
   <div className="flex items-center justify-center pt-4 border-t border-white/10">
     <button
       onClick={handleInstallClick}
       className="flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-6 py-3 text-sm font-semibold text-blue-300 transition hover:border-blue-400/40 hover:bg-blue-500/20 hover:text-blue-200"
     >
-      
-
-<Download size={18} className="relative" /> {t.installApp}
+      <Download size={18} className="relative" /> {t.installApp}
     </button>
   </div>
 )}
+ 
   <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-neutral-500 pt-4 border-t border-white/10">
     <span>{t.supportApp}</span>
     <a 
