@@ -1,91 +1,87 @@
-/* 1️⃣ Tailwind core rules sempre all’inizio */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* 2️⃣ Variabili globali e root */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eef2f7;
+  background: #090d12;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  color-scheme: dark;
 }
 
-/* 3️⃣ Link */
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  box-sizing: border-box;
 }
 
-/* 4️⃣ Body */
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #090d12;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 2rem; /* 👈 aggiunge respiro sopra */
-  box-sizing: border-box;
-
-  @apply bg-zinc-900 text-white font-sans;
-}
-
-
-/* 5️⃣ Headings */
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-/* 6️⃣ Pulsanti */
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
+  background: #090d12;
+  color: #eef2f7;
   font-family: inherit;
-  background-color: #1a1a1a;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* 7️⃣ Tema chiaro */
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
+button:disabled {
+  cursor: not-allowed;
+}
 
-  a:hover {
-    color: #747bff;
-  }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-  button {
-    background-color: #f9f9f9;
-  }
+::selection {
+  color: #ffffff;
+  background: rgba(91, 157, 255, 0.35);
+}
 
-  body {
-    /* NON usare @apply annidato: spostalo fuori */
+:focus-visible {
+  outline: 2px solid rgba(115, 176, 255, 0.9);
+  outline-offset: 3px;
+}
+
+input[type="range"] {
+  accent-color: #75a7ef;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
