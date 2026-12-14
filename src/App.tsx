@@ -1165,7 +1165,7 @@ const handleInstallClick = async () => {
 };
 
   return (
-<div className="relative min-h-screen overflow-hidden overflow-x-hidden max-w-full w-full text-white flex justify-center" style={{ colorScheme: 'dark' }}>
+<div className="abcd-app relative min-h-screen overflow-hidden overflow-x-hidden max-w-full w-full text-white flex justify-center" style={{ colorScheme: 'dark' }}>
   {/* Background animato per fase */}
   <motion.div
     key={bgPhaseColor}
